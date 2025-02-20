@@ -70,7 +70,7 @@ ZSH_THEME="robbyrussell"
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git asdf golang fnm pipenv brew)
+plugins=(git asdf golang node fnm pipenv brew)
 
 source $ZSH/oh-my-zsh.sh
 
@@ -108,6 +108,7 @@ source $ZSH/oh-my-zsh.sh
 
 export ANDROID_HOME="$HOME/Library/Android/sdk"
 
+# path setting
 export PATH="$PATH:/opt/homebrew/bin"
 export PATH="$PATH:$ANDROID_HOME/platform-tools"
 export PATH="$PATH:$ANDROID_HOME/emulator"
