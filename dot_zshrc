@@ -109,10 +109,15 @@ source $ZSH/oh-my-zsh.sh
 # android related
 export ANDROID_HOME="$HOME/Library/Android/sdk"
 
-# path setting
+# homebrew binary
 export PATH="$PATH:/opt/homebrew/bin"
+
+# setup android
 export PATH="$PATH:$ANDROID_HOME/platform-tools"
 export PATH="$PATH:$ANDROID_HOME/emulator"
+
+# setup golang
+export PATH="$PATH:$(go env GOPATH)/bin"
 
 # asdf
 export PATH="$PATH:${ASDF_DATA_DIR:-$HOME/.asdf}/shims"
@@ -123,4 +128,5 @@ eval "$(flutter bash-completion)"
 eval "$(fnm env)"
 eval "$(rustup completions zsh)"
 eval "$(chezmoi completion zsh)"
+eval "$(gh completion -s zsh)"
 eval "$(starship init zsh)"
