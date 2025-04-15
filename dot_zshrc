@@ -70,7 +70,7 @@ ZSH_THEME="robbyrussell"
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git asdf golang node fnm pipenv brew npm rust yarn docker podman)
+plugins=(git asdf golang node fnm pipenv brew npm rust yarn docker podman bun)
 
 source $ZSH/oh-my-zsh.sh
 
@@ -106,11 +106,11 @@ source $ZSH/oh-my-zsh.sh
 # add cargo to PATH
 # . "$HOME/.cargo/env"
 
-# android related
-export ANDROID_HOME="$HOME/Library/Android/sdk"
-
 # homebrew binary
 export PATH="$PATH:/opt/homebrew/bin"
+
+# android related
+export ANDROID_HOME="$HOME/Library/Android/sdk"
 
 # setup android
 export PATH="$PATH:$ANDROID_HOME/platform-tools"
@@ -124,9 +124,19 @@ export PATH="$PATH:${ASDF_DATA_DIR:-$HOME/.asdf}/shims"
 fpath=(${ASDF_DATA_DIR:-$HOME/.asdf}/completions $fpath)
 autoload -Uz compinit && compinit
 
+# pnpm
+export PNPM_HOME="$HOME/Library/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+# pnpm end
+
 eval "$(flutter bash-completion)"
 eval "$(fnm env)"
 eval "$(rustup completions zsh)"
 eval "$(chezmoi completion zsh)"
 eval "$(gh completion -s zsh)"
 eval "$(starship init zsh)"
+
+
