@@ -132,10 +132,31 @@ case ":$PATH:" in
 esac
 # pnpm end
 
-eval "$(flutter bash-completion)"
+eval "$(fnm env)"
 eval "$(rustup completions zsh)"
 eval "$(chezmoi completion zsh)"
 eval "$(gh completion -s zsh)"
 eval "$(starship init zsh)"
+eval "$(uv generate-shell-completion zsh)"
 
+# The following lines have been added by Docker Desktop to enable Docker CLI completions.
+fpath=(/Users/rh/.docker/completions $fpath)
+autoload -Uz compinit
+compinit
+# End of Docker CLI completions
 
+# Added by Antigravity
+export PATH="/Users/rh/.antigravity/antigravity/bin:$PATH"
+
+# Fast update and install
+brewup() {
+  # Fail fast if Homebrew is not available
+  if ! command -v brew >/dev/null 2>&1; then
+    echo "brew not found. Homebrew is not installed or not in PATH."
+    return 1
+  fi
+
+  brew update || return 1
+  brew upgrade || return 1
+  brew cleanup --prune=all
+}
