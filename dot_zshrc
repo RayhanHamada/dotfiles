@@ -55,11 +55,11 @@ eval "$(starship init zsh)"
 # =============================================================================
 # Lazy-loaded completions (only generates completion code on first use)
 # =============================================================================
-rustup()  { unset -f rustup;  eval "$(command rustup completions zsh)";  rustup "$@" }
-chezmoi() { unset -f chezmoi; eval "$(command chezmoi completion zsh)";  chezmoi "$@" }
-gh()      { unset -f gh;      eval "$(command gh completion -s zsh)";    gh "$@" }
+rustup()  { unset -f rustup;  eval "$(command rustup completions zsh)";           rustup "$@" }
+chezmoi() { unset -f chezmoi; eval "$(command chezmoi completion zsh)";           chezmoi "$@" }
+gh()      { unset -f gh;      eval "$(command gh completion -s zsh)";             gh "$@" }
 uv()      { unset -f uv;      eval "$(command uv generate-shell-completion zsh)"; uv "$@" }
-
+mo()      { unset -f mo;      eval "$(command mo completion zsh)";                mo "$@" }
 # =============================================================================
 # Functions
 # =============================================================================
