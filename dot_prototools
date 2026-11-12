@@ -1,0 +1,3 @@
+go = "latest"
+node = "~26"
+java = "~25"
