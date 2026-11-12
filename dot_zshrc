@@ -16,9 +16,7 @@ path=(
   /opt/homebrew/bin
   $ANDROID_HOME/platform-tools
   $ANDROID_HOME/emulator
-  ${ASDF_DATA_DIR:-$HOME/.asdf}/shims
   $PNPM_HOME
-  $HOME/go/bin          # hardcoded — avoids $(go env GOPATH) subprocess
   $path
 )
 export PATH
@@ -37,7 +35,6 @@ fpath=(
   ~/.oh-my-zsh/custom/completions
   ~/.zfunc
   ~/.docker/completions
-  ${ASDF_DATA_DIR:-$HOME/.asdf}/completions
   $fpath
 )
 
@@ -49,17 +46,18 @@ source $ZSH/oh-my-zsh.sh
 # =============================================================================
 # Tool initialization (eager only where PATH/env is needed)
 # =============================================================================
-eval "$(fnm env --use-on-cd)"
 eval "$(starship init zsh)"
 
 # =============================================================================
 # Lazy-loaded completions (only generates completion code on first use)
 # =============================================================================
-rustup()  { unset -f rustup;  eval "$(command rustup completions zsh)";           rustup "$@" }
-chezmoi() { unset -f chezmoi; eval "$(command chezmoi completion zsh)";           chezmoi "$@" }
-gh()      { unset -f gh;      eval "$(command gh completion -s zsh)";             gh "$@" }
-uv()      { unset -f uv;      eval "$(command uv generate-shell-completion zsh)"; uv "$@" }
-mo()      { unset -f mo;      eval "$(command mo completion zsh)";                mo "$@" }
+rustup()  { unset -f rustup;  eval "$(command rustup completions zsh)";                 rustup "$@" }
+chezmoi() { unset -f chezmoi; eval "$(command chezmoi completion zsh)";                 chezmoi "$@" }
+gh()      { unset -f gh;      eval "$(command gh completion -s zsh)";                   gh "$@" }
+uv()      { unset -f uv;      eval "$(command uv generate-shell-completion zsh)";       uv "$@" }
+mo()      { unset -f mo;      eval "$(command mo completion zsh)";                      mo "$@" }
+dotter()      { unset -f dotter;      eval "$(command dotter completions --shell zsh)"; dotter "$@" }
+
 # =============================================================================
 # Functions
 # =============================================================================
@@ -67,3 +65,9 @@ brewup() {
   command -v brew >/dev/null || { echo "brew not found"; return 1 }
   brew update && brew upgrade && brew cleanup --prune=all
 }
+
+
+
+# proto
+export PROTO_HOME="$HOME/.proto";
+export PATH="$PROTO_HOME/shims:$PROTO_HOME/bin:$PATH";
