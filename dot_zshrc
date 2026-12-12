@@ -57,6 +57,9 @@ gh()      { unset -f gh;      eval "$(command gh completion -s zsh)";           
 uv()      { unset -f uv;      eval "$(command uv generate-shell-completion zsh)"; uv      "$@" }
 mo()      { unset -f mo;      eval "$(command mo completion zsh)";                mo      "$@" }
 dotter()  { unset -f dotter;  eval "$(command dotter completions --shell zsh)";   dotter  "$@" }
+android() { unset -f android; eval "$(command android completion zsh)";           android "$@" }
+cf()      { unset -f cf;      eval "$(command cf complete zsh)";                  cf      "$@" }
+
 
 # =============================================================================
 # Functions
@@ -71,3 +74,8 @@ brewup() {
 # proto
 export PROTO_HOME="$HOME/.proto";
 export PATH="$PROTO_HOME/shims:$PROTO_HOME/bin:$PATH";
+export PATH="/Users/rh/.config/herd-lite/bin:$PATH"
+export PHP_INI_SCAN_DIR="/Users/rh/.config/herd-lite/bin:$PHP_INI_SCAN_DIR"
+
+# Vite+ bin (https://viteplus.dev)
+. "/Users/rh/.config/vite-plus/env"
